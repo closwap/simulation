@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans text-chalk antialiased;
+    /* faint instrument glow behind the stage */
+    background-image:
+      radial-gradient(60% 50% at 50% 30%, rgba(87, 201, 192, 0.06), transparent 70%),
+      radial-gradient(40% 40% at 80% 90%, rgba(91, 141, 239, 0.05), transparent 70%);
+  }
+
+  ::selection {
+    @apply bg-vital/25 text-chalk;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-1 ring-vital/60 ring-offset-1 ring-offset-ink;
+  }
+}
+
+@layer components {
+  /* Timeline scrubber: a hairline rail with a single bright playhead. */
+  .timeline-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .timeline-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: theme("colors.line");
+    border-radius: 999px;
+  }
+
+  .timeline-range::-moz-range-track {
+    height: 2px;
+    background: theme("colors.line");
+    border-radius: 999px;
+  }
+
+  .timeline-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 3px;
+    height: 16px;
+    margin-top: -7px;
+    border-radius: 2px;
+    background: theme("colors.vital");
+    box-shadow: 0 0 10px rgba(87, 201, 192, 0.8);
+  }
+
+  .timeline-range::-moz-range-thumb {
+    width: 3px;
+    height: 16px;
+    border: none;
+    border-radius: 2px;
+    background: theme("colors.vital");
+    box-shadow: 0 0 10px rgba(87, 201, 192, 0.8);
+  }
+}
+
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.line");
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
